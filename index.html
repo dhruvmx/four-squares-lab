@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Four Squares | Probability garden</title
+  ><style>
+    body {
+      margin: 3vw auto;
+      padding: 0 4vw;
+      max-width: 920px;
+      color: #203b24;
+      background: #f6f2e6;
+      font: 17px/1.4 Arial;
+    }
+    header,
+    section,
+    label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    header {
+      font: bold 14px monospace;
+      padding-bottom: 12px;
+      border-bottom: 1px solid;
+    }
+    h1 {
+      font: normal clamp(35px, 6vw, 68px)/1 Georgia;
+      letter-spacing: -2px;
+      margin: 24px 0 14px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 16px;
+    }
+    article,
+    aside {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    aside {
+      background: #23452e;
+      color: white;
+    }
+    select,
+    button {
+      padding: 9px;
+      font: inherit;
+      border: 0;
+      background: #e9eece;
+      color: #17391f;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    label {
+      margin: 10px 0;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 15px 0;
+    }
+    #grid b {
+      background: #fff3b6;
+      color: #283816;
+      text-align: center;
+      font: 30px Georgia;
+      padding: 14px;
+      border-radius: 5px;
+    }
+    #grid .match,
+    button {
+      background: #ca91f4;
+      color: #321748;
+    }
+    svg,
+    input {
+      width: 100%;
+      accent-color: #784f9c;
+    }
+    strong {
+      font: 38px Georgia;
+    }
+    a {
+      color: inherit;
+    }
+    summary {
+      margin: 18px 0;
+      cursor: pointer;
+    }
+    @media (max-width: 660px) {
+      main {
+        grid-template-columns: auto;
+      }
+      #grid b {
+        padding: 5px;
+      }
+      aside label {
+        display: inline-flex;
+      }
+    }
+  </style>
+  <header>FOUR SQUARES <span>PROBABILITY GARDEN</span></header>
+  <h1>Four seeds. Exactly one aa?</h1>
+  <p>
+    Each seed is a fresh draw. Explore how often a recessive genotype appears in
+    an imagined seed tray.
+  </p>
+  <main>
+    <aside>
+      <label
+        >Plant 1
+        <select id="a">
+          <option>Aa</option>
+          <option>AA</option>
+          <option>aa</option>
+        </select></label
+      ><label
+        >Plant 2
+        <select id="b">
+          <option>Aa</option>
+          <option>AA</option>
+          <option>aa</option>
+        </select></label
+      >
+      <div id="grid"></div>
+      <span id="chance"></span>
+    </aside>
+    <article>
+      <section>
+        <small>EXACTLY <span id="kval"></span> aa</small
+        ><strong id="pct"></strong>
+      </section>
+      <svg
+        id="plot"
+        viewBox="0 0 400 145"
+        role="img"
+        aria-label="Probability by number of aa seeds"
+      ></svg
+      ><label for="n">Seeds in tray <b id="size"></b></label
+      ><input id="n" type="range" min="1" max="40" value="4" /><label for="k"
+        >Count of aa seeds <b id="chosen"></b></label
+      ><input id="k" type="range" min="0" max="4" value="1" />
+      <section>
+        <button id="big">Try 20 seeds</button><button id="reset">Reset</button>
+      </section>
+    </article>
+  </main>
+  <p id="note" aria-live="polite"></p>
+  <details>
+    <summary>Why the squares are probabilities</summary>
+    Each imagined parent contributes one equally likely allele per draw. For
+    independent draws with a fixed aa probability p, the chance of exactly k
+    successes in n draws is C(n,k) pᵏ (1−p)ⁿ⁻ᵏ. Purple marks the chosen count. A
+    single locus with equal segregation cannot describe complex traits. No real
+    genetic data.
+    <a
+      href="https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+      >OpenStax Biology 2e §12.2</a
+    >
+  </details>
+  <script src="app.js"></script>
+</html>
